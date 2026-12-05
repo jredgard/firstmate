@@ -48,7 +48,7 @@
 # no-mistakes mode only (bin/fm-project-mode.sh --pr; bin/fm-dod-lib.sh's
 # fm_pr_text_valid owns where it is accepted); the ship's Definition of done then
 # carries it.
-# Usage: fm-promote.sh <task-id> --mode <no-mistakes|direct-PR|local-only> --yolo <on|off> [--branch-prefix <prefix>] [--nm-skip lint] [--upstream-consent <host>/<owner>/<repo>]
+# Usage: fm-promote.sh <task-id> --mode <no-mistakes|direct-PR|local-only> --yolo <on|off> [--branch-prefix <prefix>] [--nm-skip lint] [--upstream-consent <host>/<owner>/<repo>] [--closes <issue>]
 # --upstream-consent records the captain's one-off approval for this task to
 # publish to firstmate's own upstream repository; promotion applies the same
 # self-repository publication gate as bin/fm-spawn.sh (bin/fm-role-lib.sh), so
@@ -56,6 +56,10 @@
 # --nm-skip carries the explicitly resolved lint skip into the ship
 # contract and nm_skip= metadata; it never reads the registry for this choice
 # and is refused for other modes. bin/fm-dod-lib.sh owns the accepted steps.
+# --closes names the one issue the promoted ship fixes, explicitly and never
+# inferred; it renders into the Definition of done and the task record exactly as
+# bin/fm-brief.sh --closes does (bin/fm-dod-lib.sh's fm_closes_valid owns where
+# it is accepted).
 set -eu
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -95,6 +99,8 @@ FORGE=none
 PR_TEXT=auto
 UPSTREAM_CONSENT=
 UPSTREAM_CONSENT_SET=0
+CLOSES=
+CLOSES_SET=0
 POS=()
 want_value=
 for a in "$@"; do
@@ -108,6 +114,7 @@ for a in "$@"; do
       branch-prefix) BRANCH_PREFIX=$a ;;
       nm-skip) NM_SKIP=$a; NM_SKIP_SET=1 ;;
       upstream-consent) UPSTREAM_CONSENT=$a; UPSTREAM_CONSENT_SET=1 ;;
+      closes) CLOSES=$a; CLOSES_SET=1 ;;
     esac
     want_value=
     continue
@@ -121,6 +128,8 @@ for a in "$@"; do
     --branch-prefix=*) BRANCH_PREFIX=${a#--branch-prefix=} ;;
     --nm-skip) want_value=nm-skip ;;
     --nm-skip=*) NM_SKIP=${a#--nm-skip=}; NM_SKIP_SET=1 ;;
+    --closes) want_value="closes" ;;
+    --closes=*) CLOSES=${a#--closes=}; CLOSES_SET=1 ;;
     --upstream-consent) want_value="upstream-consent" ;;
     --upstream-consent=*) UPSTREAM_CONSENT=${a#--upstream-consent=}; UPSTREAM_CONSENT_SET=1 ;;
     *) POS+=("$a") ;;
@@ -260,6 +269,10 @@ if [ -n "$PROMOTE_PROJECT" ]; then
 fi
 BASE_BRANCH=$(sed -n 's/^base_branch=//p' "$META" | head -n 1)
 fm_base_branch_valid "$BASE_BRANCH" "$MODE" "$FORGE" "fm-promote.sh $ID" || exit 1
+if [ "$CLOSES_SET" -eq 1 ]; then
+  [ -n "$CLOSES" ] || { echo "error: --closes requires a positive issue number" >&2; exit 1; }
+  fm_closes_valid "$CLOSES" "$MODE" "$FORGE" "fm-promote.sh $ID --closes" || exit 1
+fi
 # The same self-repository publication gate bin/fm-spawn.sh applies to a fresh
 # ship spawn runs here on the recorded project: a promoted scout reaches no
 # greater upstream authority than the spawn path would grant.
@@ -293,6 +306,7 @@ PROMOTE_PR_WORDS=
 [ "$PR_TEXT" = auto ] || PROMOTE_PR_WORDS=" pr=$PR_TEXT"
 PROMOTE_CONSENT_WORDS=
 [ -z "$UPSTREAM_CONSENT" ] || PROMOTE_CONSENT_WORDS=" upstream-consent=$UPSTREAM_CONSENT"
+[ -z "$CLOSES" ] || PROMOTE_CONSENT_WORDS="$PROMOTE_CONSENT_WORDS closes=$CLOSES"
 
 SCOUT_BRIEF="$DATA/$ID/brief.md"
 if fm_brief_task_placeholders_present "$SCOUT_BRIEF"; then
@@ -359,7 +373,7 @@ EOF
     printf '%s\n' "$PROMOTION_ASK_USER_BLOCK"
   fi
   printf '\n'
-  fm_dod_block "$MODE" "$ID" "$BRANCH" "$FORGE" "$NM_SKIP" "$BASE_BRANCH" "$UPSTREAM_CONSENT" "$PR_TEXT"
+  fm_dod_block "$MODE" "$ID" "$BRANCH" "$FORGE" "$NM_SKIP" "$BASE_BRANCH" "$UPSTREAM_CONSENT" "$PR_TEXT" "$CLOSES"
 }
 mkdir -p "$DATA/$ID"
 [ ! -d "$INSTRUCTIONS" ] || { echo "error: ship instructions path is a directory: $INSTRUCTIONS" >&2; exit 1; }
@@ -412,7 +426,7 @@ fi
 BRIEF_REPLACEMENT=
 
 TMP="$STATE/.$ID.meta.promote.${BASHPID:-$$}"
-grep -v -e '^kind=' -e '^mode=' -e '^yolo=' -e '^branch=' -e '^upstream_consent=' -e '^nm_skip=' "$META" > "$TMP"
+grep -v -e '^kind=' -e '^mode=' -e '^yolo=' -e '^branch=' -e '^upstream_consent=' -e '^nm_skip=' -e '^closes=' "$META" > "$TMP"
 {
   echo "kind=ship"
   echo "mode=$MODE"
@@ -420,6 +434,7 @@ grep -v -e '^kind=' -e '^mode=' -e '^yolo=' -e '^branch=' -e '^upstream_consent=
   echo "branch=$BRANCH"
   echo "nm_skip=$NM_SKIP"
   [ -z "$UPSTREAM_CONSENT" ] || echo "upstream_consent=$UPSTREAM_CONSENT"
+  [ -z "$CLOSES" ] || echo "closes=$CLOSES"
 } >> "$TMP"
 if ! fm_backlog_atomic_transition publish "$TMP" "$META" "task record" "$STATE"; then
   rm -f -- "$TMP"
