@@ -1,0 +1,6 @@
+ok - both millisecond clocks parse dot, comma, and Arabic decimal separators
+ok - lint timing summaries keep exact fractions for dot, comma, and Arabic decimal separators
+ok - fm-lint.sh finishes normally under a non-dot decimal locale (de_DE.UTF-8)
+ok - the per-root clock reads EPOCHREALTIME under C and comma-decimal de_DE.UTF-8
+SUBSET-DONE rc=0
+exit=0

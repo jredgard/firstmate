@@ -1,0 +1,12 @@
+# all fm-spawn-dispatch-profile tests passed
+1..4
+ok - Claude ship/scout/secondmate launches bind the home gateway and read keys only at helper runtime
+ok - unset gateway preserves Claude settings; Codex and Pi ignore Claude gateway bindings
+ok - unmapped, ambiguous, malformed, and missing gateway bindings refuse before launch
+ok - claude setting=ambient forwards standard auth names and listed extras, skips unset names, and quotes values
+ok - claude setting=filtered forwards standard auth names and listed extras, skips unset names, and quotes values
+ok - codex setting=ambient forwards standard auth names and listed extras, skips unset names, and quotes values
+ok - codex setting=filtered forwards standard auth names and listed extras, skips unset names, and quotes values
+FM_TEST_COMPLETE
+SUBSET-DONE rc=0
+exit=0

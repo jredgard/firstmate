@@ -1,0 +1,4 @@
+ok - recorded GitHub PR requires merged-at-head readback before cleanup, including missing-copy and legacy records
+ok - pushed Azure DevOps work is retained until its PR is completed at the recorded head
+SUBSET-DONE rc=0
+exit=0

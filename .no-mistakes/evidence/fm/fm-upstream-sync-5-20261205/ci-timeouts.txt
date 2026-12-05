@@ -1,0 +1,20 @@
+$ python3 -I parse .github/workflows/ci.yml -> per-job runs-on / timeout-minutes
+lint                                     runs-on=ubuntu-24.04                 job-timeout=45     step-timeouts=[]
+test-coverage                            runs-on=ubuntu-24.04                 job-timeout=5      step-timeouts=[]
+tests-portable-parallel-1                runs-on=ubuntu-24.04                 job-timeout=45     step-timeouts=[]
+tests-portable-parallel-2                runs-on=ubuntu-24.04                 job-timeout=45     step-timeouts=[]
+tests-portable-serial                    runs-on=ubuntu-24.04                 job-timeout=${{ matrix.timeout || 45 }} step-timeouts=[]
+tests-herdr                              runs-on=ubuntu-24.04                 job-timeout=75     step-timeouts=[20]
+tests-hc                                 runs-on=ubuntu-24.04                 job-timeout=75     step-timeouts=[20]
+tests-timing-aggregate                   runs-on=ubuntu-24.04                 job-timeout=5      step-timeouts=[]
+macos-stock-bash                         runs-on=macos-latest                 job-timeout=30     step-timeouts=[]
+invariants                               runs-on=ubuntu-24.04                 job-timeout=5      step-timeouts=[]
+full-suite                               runs-on=ubuntu-24.04                 job-timeout=5      step-timeouts=[]
+
+$ tests/fm-ci-workflow.test.sh
+not ok - ruby is required to parse .github/workflows/ci.yml as YAML
+exit=1
+$ serial matrix + comparison vs fork base 514d2af7 and upstream 74886dc5
+514d2af7: lint=45 parallel-1=45 serial-job=${{ matrix.timeout || 45 }} shards=12 custom-shard-timeouts={'2': 45}
+74886dc5: lint=30 parallel-1=30 serial-job=30 shards=19 custom-shard-timeouts={}
+HEAD: lint=45 parallel-1=45 serial-job=${{ matrix.timeout || 45 }} shards=19 custom-shard-timeouts={'2': 45}

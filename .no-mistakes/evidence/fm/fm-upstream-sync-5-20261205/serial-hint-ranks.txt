@@ -1,0 +1,11 @@
+$ bin/fm-test-run.sh --list-scheduled --all  (rank = longest-weight-first position)
+exit=0
+pre-fix-78271c4f: tests/fm-conflict-radar.test.sh at rank 90 of 357; prev=tests/fm-branch-prompt-away-live-e2e.test.sh(unhinted) next=tests/fm-pr-report-compact.test.sh(unhinted)
+pre-fix-78271c4f: tests/fm-pr-report-compact.test.sh at rank 91 of 357; prev=tests/fm-conflict-radar.test.sh(unhinted) next=tests/fm-spawn-shell-history-ignorespace.test.sh(unhinted)
+pre-fix-78271c4f: tests/md-conflict-fastpath.test.sh at rank 93 of 357; prev=tests/fm-spawn-shell-history-ignorespace.test.sh(unhinted) next=tests/fm-x-mode.test.sh(43679)
+pre-fix-78271c4f: tests/fm-branch-prompt-away-live-e2e.test.sh at rank 89 of 357; prev=tests/fm-secondmate-liveness.test.sh(45144) next=tests/fm-conflict-radar.test.sh(unhinted)
+exit=0
+HEAD-6f21793f: tests/fm-conflict-radar.test.sh at rank 145 of 357; prev=tests/fm-brief.test.sh(15886) next=tests/fm-lavish-url.test.sh(15407)
+HEAD-6f21793f: tests/fm-pr-report-compact.test.sh at rank 114 of 357; prev=tests/fm-voice-relay.test.sh(28334) next=tests/fm-t3-mcp.test.sh(27453)
+HEAD-6f21793f: tests/md-conflict-fastpath.test.sh at rank 147 of 357; prev=tests/fm-lavish-url.test.sh(15407) next=tests/fm-watch-open-decisions.test.sh(14439)
+HEAD-6f21793f: tests/fm-branch-prompt-away-live-e2e.test.sh at rank 85 of 357; prev=tests/fm-teardown-endpoint-safety.test.sh(50401) next=tests/fm-send-inbox.test.sh(48069)

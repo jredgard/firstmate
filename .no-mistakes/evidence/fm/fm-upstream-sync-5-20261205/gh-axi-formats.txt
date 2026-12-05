@@ -1,0 +1,9 @@
+# drive bin/fm-pr-lib.sh fm_pr_gh_axi_base64_body with gh-axi response shapes (payload = {"state":"MERGED","headRefOid":"abc"})
+[raw scalar (gh-axi >=0.1.51)] rc=0 decoded={"state":"MERGED","headRefOid":"abc"}
+[raw JSON-quoted scalar] rc=0 decoded={"state":"MERGED","headRefOid":"abc"}
+[TOON envelope api:] rc=0 decoded={"state":"MERGED","headRefOid":"abc"}
+[TOON envelope api_response:] rc=0 decoded={"state":"MERGED","headRefOid":"abc"}
+[ADVERSARIAL truncated envelope] rc=1 decoded=
+[ADVERSARIAL envelope without truncated field] rc=1 decoded=
+[ADVERSARIAL two raw lines] rc=1 decoded=
+[ADVERSARIAL non-base64 raw] rc=4 decoded=

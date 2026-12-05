@@ -1,0 +1,35 @@
+# lab FM_HOME=<mktemp lab>; data/projects.md: - proj [no-mistakes nmskip=lint]
+$ fm-brief.sh lint-skip-demo proj --mode no-mistakes --nm-skip lint
+exit=0
+--- rendered brief lines (Delivery contract / skip / intent budget / compaction):
+108:Delivery contract: mode=no-mistakes skip=lint
+115:Pass `--skip lint` on every `no-mistakes axi run` for this task, and skip nothing else.
+126:Keep the assembled `--intent` under 900 characters by compressing phrasing, never by dropping captain requirements: Azure DevOps caps the entire PR description at 4000 characters, and after the What Changed, Risk, and attestation sections an intent beyond 
+138:Whenever a drive call returns without a gate or an outcome, follow rule 7's run-versus-reattach guidance and daemon-error checks to decide whether to reattach; when reattaching, use `no-mistakes axi run` with `--skip lint` and a bounded `--wait` and issue 
+153:On an Azure DevOps PR, run `fm-pr-report-compact <org-url> <pr-id> --nm-skip lint` once: Azure DevOps hard-truncates PR descriptions at 4000 characters and refuses edits after merge, so this is the only window to keep the full verification report readable.
+
+$ fm-brief.sh no-skip-demo proj --mode no-mistakes   (no per-run skip)
+exit=0
+108:Delivery contract: mode=no-mistakes
+
+$ fm-brief.sh gerrit-demo proj --mode no-mistakes --forge gerrit --nm-skip lint
+exit=0
+117:Pass `--skip push,pr,ci,lint` on every `no-mistakes axi run` for this task, and skip nothing else.
+
+$ ADVERSARIAL fm-brief.sh bad-1 proj --mode direct-PR --nm-skip lint
+error: --nm-skip applies only to ship briefs with --mode no-mistakes
+exit=1 brief-written=no
+
+$ ADVERSARIAL fm-brief.sh bad-2 proj --mode no-mistakes --nm-skip test
+error: fm-brief.sh --nm-skip: invalid no-mistakes skip 'test'; use lint only, or an empty value for no skips; all other steps cannot be skipped at intake
+exit=1 brief-written=no
+
+$ ADVERSARIAL fm-brief.sh bad-3 proj --mode no-mistakes --nm-skip lint,review
+error: fm-brief.sh --nm-skip: invalid no-mistakes skip 'lint,review'; use lint only, or an empty value for no skips; all other steps cannot be skipped at intake
+exit=1 brief-written=no
+
+$ fm-brief.sh closes-demo proj --mode no-mistakes --nm-skip lint --closes 12   (upstream --closes + fork skip)
+exit=0
+108:Delivery contract: mode=no-mistakes skip=lint closes=12
+114:This task closes issue #12: pass `--closes 12` on every `no-mistakes axi run` that starts a run, including a new run after a failed or cancelled one, because a run started without it drops the clo
+116:Pass `--skip lint` on every `no-mistakes axi run` for this task, and skip nothing else.

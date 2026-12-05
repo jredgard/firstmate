@@ -1,0 +1,18 @@
+# real installed tools: no-mistakes version v1.111.0-fork.0a3b96ac (0a3b96ac) 2026-11-20T16:41:37Z; treehouse v3.1.2
+$ FM_HOME=<lab> bin/fm-bootstrap.sh   (real tools)
+
+real	0m1,736s
+user	0m0,518s
+sys	0m0,189s
+exit=0
+(no OUTDATED/MISSING line for no-mistakes or treehouse)
+
+$ ADVERSARIAL: PATH-front stand-ins no-mistakes v1.47.9 and treehouse v3.0.0 (between upstream 1.46.0 floor and fork 1.48.0 floor)
+exit=0
+OUTDATED: treehouse (installed: 3.0.0; requires 3.0.1; upgrade: treehouse update)
+OUTDATED: no-mistakes (installed: 1.47.9; requires 1.48.0; upgrade: no-mistakes update)
+
+--- full bootstrap output (real tools):
+--- full bootstrap output (stand-ins):
+OUTDATED: treehouse (installed: 3.0.0; requires 3.0.1; upgrade: treehouse update)
+OUTDATED: no-mistakes (installed: 1.47.9; requires 1.48.0; upgrade: no-mistakes update)

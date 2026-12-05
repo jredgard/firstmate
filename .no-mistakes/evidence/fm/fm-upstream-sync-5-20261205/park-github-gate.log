@@ -1,0 +1,11 @@
+1..3
+ok - github gate: clean PR parks, and draft, closed, conflict, behind, unknown mergeability, CI pending/failing/absent, changes requested, unresolved and unread threads each refuse
+ok - github gate and merge guard agree on reruns, keeping unfinished, undated, tied, unrelated, and unread failures unclean
+ok - github gate refuses while a required check of the base branch has not reported on the head, or the requirement cannot be read
+FM_TEST_COMPLETE
+SUBSET-DONE rc=0
+exit=0
+
+# pre-existing failure reproduced in isolation on HEAD, upstream 74886dc5 and fork base 514d2af7:
+1..1
+not ok - pending-hang: the tick did not save the lane it never reached

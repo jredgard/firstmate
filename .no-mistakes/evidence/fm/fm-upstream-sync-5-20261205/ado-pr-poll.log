@@ -1,0 +1,9 @@
+1..5
+ok - ADO PR registration rejects a foreign source branch and accepts the recorded task branch
+ok - ADO ready-after-green reports only the matching latest checks-green done and keeps monitoring throughout
+ok - Azure DevOps registration records the head, polls completed status, and refuses drafts
+ok - Azure DevOps REST polling deduplicates conflict/abandoned transitions across watcher restarts
+ok - failed ADO wake publication retries before committing a locked transition marker
+FM_TEST_COMPLETE
+SUBSET-DONE rc=0
+exit=0

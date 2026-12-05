@@ -1,0 +1,10 @@
+ok - Azure DevOps pins the reviewed head across approval, completion and the post-vote recheck
+ok - Azure DevOps green merge is headless and verifies vote, policies, head, and completion
+ok - Azure DevOps policy gate passes notApplicable, non-blocking, and the merge-strategy type id, refusing the rest
+ok - Azure DevOps completes a merge-commit-only policy and refuses rebase-only policy before any write
+ok - queued reviewer policy completes after the configured vote
+ok - Azure DevOps completion options default off and honor env and config opt-ins
+ok - Azure DevOps requests are bounded and deliver the token off argv
+ok - quiet words authorize only green, live-head synchronous Azure DevOps completion
+SUBSET-DONE rc=0
+exit=0
