@@ -66,6 +66,7 @@ tests/fm-bearings-board.test.sh	35539
 tests/fm-bearings-snapshot.test.sh	152241
 tests/fm-bootstrap-network-parallel.test.sh	72864
 tests/fm-bootstrap.test.sh	128406
+tests/fm-branch-prompt-away-live-e2e.test.sh	49236
 tests/fm-branch-supervision.test.sh	23137
 tests/fm-brief.test.sh	15886
 tests/fm-busy-adapter-wiring.test.sh	128186
@@ -100,6 +101,7 @@ tests/fm-composer-codex-idle-live-e2e.test.sh	157
 tests/fm-composer-ghost.test.sh	2848
 tests/fm-composer-lib.test.sh	26738
 tests/fm-composer-matrix-live-e2e.test.sh	115
+tests/fm-conflict-radar.test.sh	15756
 tests/fm-contributions.test.sh	235089
 tests/fm-control-herdr-smoke.test.sh	14268
 tests/fm-control-relaunch.test.sh	226252
@@ -210,6 +212,7 @@ tests/fm-pr-follow-live-e2e.test.sh	10469
 tests/fm-pr-follow.test.sh	6252
 tests/fm-pr-health.test.sh	69804
 tests/fm-pr-merge.test.sh	733330
+tests/fm-pr-report-compact.test.sh	27465
 tests/fm-pr-reviewers.test.sh	247
 tests/fm-pr-state-live-e2e.test.sh	125
 tests/fm-pr-state.test.sh	805
@@ -360,3 +363,4 @@ tests/fm-watcher-lock.test.sh	134276
 tests/fm-worker-account-live-e2e.test.sh	2542
 tests/fm-worker-account.test.sh	95400
 tests/fm-x-mode.test.sh	43679
+tests/md-conflict-fastpath.test.sh	15116
