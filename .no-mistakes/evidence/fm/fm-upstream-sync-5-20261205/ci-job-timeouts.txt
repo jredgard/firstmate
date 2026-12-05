@@ -1,0 +1,36 @@
+== fork base (514d2af7)
+  lint                                   runs-on=ubuntu-24.04           timeout-minutes=45 partitions=[1, 2]
+  test-coverage                          runs-on=ubuntu-24.04           timeout-minutes=5
+  tests-portable-parallel-1              runs-on=ubuntu-24.04           timeout-minutes=45
+  tests-portable-parallel-2              runs-on=ubuntu-24.04           timeout-minutes=45
+  tests-portable-serial                  runs-on=ubuntu-24.04           timeout-minutes=${{ matrix.timeout || 45 }} matrix.include timeouts=[45] entries=1
+  tests-herdr                            runs-on=ubuntu-24.04           timeout-minutes=75
+  tests-hc                               runs-on=ubuntu-24.04           timeout-minutes=75
+  tests-timing-aggregate                 runs-on=ubuntu-24.04           timeout-minutes=5
+  macos-stock-bash                       runs-on=macos-latest           timeout-minutes=30
+  invariants                             runs-on=ubuntu-24.04           timeout-minutes=5
+  full-suite                             runs-on=ubuntu-24.04           timeout-minutes=5
+== upstream 74886dc5 (74886dc5)
+  lint                                   runs-on=ubuntu-24.04           timeout-minutes=30 partitions=[1, 2, 3, 4]
+  test-coverage                          runs-on=ubuntu-24.04           timeout-minutes=5
+  tests-portable-parallel-1              runs-on=ubuntu-24.04           timeout-minutes=30
+  tests-portable-parallel-2              runs-on=ubuntu-24.04           timeout-minutes=30
+  tests-portable-serial                  runs-on=ubuntu-24.04           timeout-minutes=30
+  tests-herdr                            runs-on=ubuntu-24.04           timeout-minutes=75
+  tests-hc                               runs-on=ubuntu-24.04           timeout-minutes=75
+  tests-timing-aggregate                 runs-on=ubuntu-24.04           timeout-minutes=5
+  macos-stock-bash                       runs-on=macos-latest           timeout-minutes=30
+  invariants                             runs-on=ubuntu-24.04           timeout-minutes=5
+  full-suite                             runs-on=ubuntu-24.04           timeout-minutes=5
+== target (HEAD)
+  lint                                   runs-on=ubuntu-24.04           timeout-minutes=45 partitions=[1, 2, 3, 4]
+  test-coverage                          runs-on=ubuntu-24.04           timeout-minutes=5
+  tests-portable-parallel-1              runs-on=ubuntu-24.04           timeout-minutes=45
+  tests-portable-parallel-2              runs-on=ubuntu-24.04           timeout-minutes=45
+  tests-portable-serial                  runs-on=ubuntu-24.04           timeout-minutes=${{ matrix.timeout || 45 }} matrix.include timeouts=[45] entries=1
+  tests-herdr                            runs-on=ubuntu-24.04           timeout-minutes=75
+  tests-hc                               runs-on=ubuntu-24.04           timeout-minutes=75
+  tests-timing-aggregate                 runs-on=ubuntu-24.04           timeout-minutes=5
+  macos-stock-bash                       runs-on=macos-latest           timeout-minutes=30
+  invariants                             runs-on=ubuntu-24.04           timeout-minutes=5
+  full-suite                             runs-on=ubuntu-24.04           timeout-minutes=5

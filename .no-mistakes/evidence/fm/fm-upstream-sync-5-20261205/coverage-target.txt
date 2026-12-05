@@ -1,0 +1,4 @@
+$ bin/fm-test-run.sh --check-coverage   # target commit 3eb31751
+FM_TEST_COVERAGE ok total=357 parallel=27 parallel_max_ms=1387786 parallel_imbalance_ms=220 parallel_unhinted=0 serial=314 serial_shards=19 serial_unhinted=1 serial_max_ms=959433 serial_budget_ms=900000 serial_host_ms=285227 serial_host_budget_ms=2100000 herdr=16
+bin/fm-test-run.sh --check-coverage  38,70s user 24,90s system 134% cpu 47,306 total
+exit=0

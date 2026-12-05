@@ -1,0 +1,18 @@
+gh-axi 0.1.53
+== real gh-axi api GET /repos/jredgard/firstmate/pulls/59 (read-only), the call bin/fm-teardown.sh makes
+gh-axi rc=0
+--- raw response shape (base64 elided):
+<base64…>
+fm_pr_gh_axi_base64_body rc=0
+{"number":59,"state":"closed","merged":true}
+== real gh-axi api GET /repos/jredgard/firstmate/pulls/9010 (read-only), the call bin/fm-teardown.sh makes
+gh-axi rc=1
+--- raw response shape (base64 elided):
+error: "gh: Not Found (HTTP 404)"
+code: NOT_FOUND
+fm_pr_gh_axi_base64_body rc=1
+jq: error (at <stdin>:1): Expected JSON value (while parsing '')
+== the same body re-rendered in the other gh-axi format (envelope vs raw scalar), fed to the same reader
+{"format":"envelope","number":59,"state":"closed","merged":true}
+== adversarial: truncated envelope must be refused
+rc=1 (non-zero = refused)

@@ -1,0 +1,42 @@
+$ LC_ALL=de_DE.utf8 bash -c 'echo $EPOCHREALTIME'
+1796473755,068346
+$ LC_ALL=de_DE.utf8 bin/fm-lint.sh --telemetry $T/t.tsv bin/fm-park.sh
+fm-lint.sh: ShellCheck 0.11.0 (pinned 0.11.0)
+fm-lint.sh: full ShellCheck extended analysis enabled
+exit=0
+--- telemetry
+format	fm-lint-telemetry-v1
+git_head	3eb3175146ca0fef11c943ac28f1856949ce4d51
+content_cksum	2799272021-31
+shellcheck_version	0.11.0
+analysis_mode	full
+partition	all
+jobs	2
+root_bounds_enforced	0
+root_deadline_seconds	unbounded
+root_kill_grace_seconds	unbounded
+root_memory_limit_kib	unbounded
+root_timing_mechanism	none
+root_count	1
+direct_lines	969
+direct_bytes	50582
+source_directives	8
+source_boundary_directives	0
+source_followed_directives	8
+source_target_count	8
+shard_1_weight_bytes	50582
+shard_2_weight_bytes	0
+wall_seconds	25
+worker_wall_sum_seconds	unavailable
+max_worker_wall_seconds	unavailable
+user_seconds	unavailable
+system_seconds	unavailable
+max_worker_rss_kib	unavailable
+worker_rss_sum_kib	unavailable
+shellcheck_processes_start	0
+shellcheck_processes_end	0
+load_average_start	14.51/10.61/6.66
+load_average_end	13.68/10.76/6.82
+aggregate_cpu_percent_start	606.20
+aggregate_cpu_percent_end	502.70
+result_exit	0

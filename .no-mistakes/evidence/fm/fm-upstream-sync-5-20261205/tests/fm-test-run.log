@@ -1,0 +1,78 @@
+ok - exact suite coverage: --all lists every tests/*.test.sh once
+ok - family selection returns a proper subset of the suite
+ok - single-script selection lists exactly that path
+ok - changed-file selection stays conservative (never silent full suite)
+ok - a task marker refuses execution in the primary checkout and leaves worktrees and inspection alone
+ok - runner and its documentation surfaces select their curated family, not just their contract owners
+ok - shell line-ending policy selects runner coverage
+ok - changed inheritance sender, receiver and counter select the focused generation contract
+fm-test-run: no tests selected for changes vs HEAD (map is conservative; use --all for the complete suite)
+ok - changed selection covers dependents, fails closed for live unmapped source, and accepts retired unconsumed source
+ok - a bin reference selects the referencing scripts, and consumers still select their curated families
+ok - changed defaults to bounded automatic scheduling with serial override
+ok - Windows emulation exempts only synthetic POSIX modes
+ok - a plain script list defaults to bounded automatic concurrency without an automatic timeout
+ok - family proofs run concurrently only within separate family phases
+ok - empty changed selection emits deterministic text and JSON summaries
+ok - timing markers and JSON artifact are valid
+ok - aggregate exit reflects any script failure
+ok - gate-skip accounting is honest and non-failing
+ok - a gate skip records why it skipped
+ok - a script that actually ran records no skip reason
+ok - live guards are recorded as a capability class, not a bare env opt-in
+ok - fail-on-gate-skip converts herdr-not-found into a hard failure
+ok - exclude-family drops the named primary family after selection
+ok - fm-test-run: family tern selects the tern suite and smoke test, and the lane coverage guard accepts them
+ok - proven-isolated scheduling uses committed CI duration weights
+ok - family, all, changed, and script selections ignore parallel hints
+fm-test-run: coverage guard: portable serial shards share scripts:
+tests/fm-agy-signals-live-e2e.test.sh
+tests/fm-ask-user-authority.test.sh
+tests/fm-backend-hc-liveness-live-e2e.test.sh
+tests/fm-backend-paseo-smoke.test.sh
+tests/fm-backend-paseo.test.sh
+tests/fm-backend-t3code-live-e2e.test.sh
+tests/fm-backend-tern.test.sh
+tests/fm-backend-zellij-smoke.test.sh
+tests/fm-backlog-read-bound.test.sh
+tests/fm-bearings-board-lavish-live-e2e.test.sh
+tests/fm-bearings-board-render.test.sh
+tests/fm-bearings-board.test.sh
+tests/fm-calm-pi-queue-retention-live-e2e.test.sh
+tests/fm-classify-corr-token.test.sh
+tests/fm-devin-harness.test.sh
+tests/fm-dod-lib.test.sh
+tests/fm-fleet-sync.test.sh
+tests/fm-gotmp.test.sh
+tests/fm-harness-liveness-drift-live-e2e.test.sh
+tests/fm-herdr-pi-stale-registration-live-e2e.test.sh
+tests/fm-hermes-harness.test.sh
+tests/fm-launch-prompt-signals-live-e2e.test.sh
+tests/fm-lavish-url.test.sh
+tests/fm-mail-check.test.sh
+tests/fm-merge-local.test.sh
+tests/fm-omp-primary-live-e2e.test.sh
+tests/fm-opencode-primary-live-e2e.test.sh
+tests/fm-pi-bash-timeout.test.sh
+tests/fm-pi-branch-live-e2e.test.sh
+tests/fm-pi-codex-native.test.sh
+tests/fm-pr-follow-live-e2e.test.sh
+tests/fm-pr-report-compact.test.sh
+tests/fm-pr-reviewers.test.sh
+tests/fm-pr-state-live-e2e.test.sh
+tests/fm-project-mode.test.sh
+tests/fm-quota-choose.test.sh
+tests/fm-remote-herdr-guard.test.sh
+tests/fm-send-inbox-doorbell-live-e2e.test.sh
+tests/fm-send-secondmate-marker.test.sh
+tests/fm-session-lock-ps-denied.test.sh
+tests/fm-session-lock-windows-consumers.test.sh
+tests/fm-spawn-worktree-settle.test.sh
+tests/fm-stow-cascade.test.sh
+tests/fm-subagent-pretool-check.test.sh
+tests/fm-supervision-host-live-e2e.test.sh
+tests/fm-tmux-agent-liveness.test.sh
+tests/fm-turnend-foreign-owner-arm-fix.test.sh
+tests/fm-watch-beacon-progress.test.sh
+tests/fm-watch-inbox-meta.test.sh
+tests/fm-watch-open-decisions.test.sh

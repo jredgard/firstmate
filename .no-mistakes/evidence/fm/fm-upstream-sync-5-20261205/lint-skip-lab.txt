@@ -1,0 +1,46 @@
+$ FM_HOME=$LAB bin/fm-project-mode.sh --nm-skip hostedci
+lint
+exit=0
+$ FM_HOME=$LAB bin/fm-project-mode.sh --nm-skip plain
+
+exit=0
+$ FM_HOME=$LAB bin/fm-project-mode.sh --nm-skip badskip
+error: /tmp/fm-lab.Bs9Dtq/data/projects.md entry for badskip (correct nmskip=): invalid no-mistakes skip 'test'; use lint only, or an empty value for no skips; all other steps cannot be skipped at intake
+exit=3
+
+$ FM_HOME=$LAB bin/fm-brief.sh t-lint hostedci --mode no-mistakes --nm-skip lint
+scaffolded: /tmp/fm-lab.Bs9Dtq/data/t-lint/brief.md (ship, mode=no-mistakes; replace {TASK} and {FIRSTMATE_SPEC})
+exit=0
+$ FM_HOME=$LAB bin/fm-brief.sh t-plain plain --mode no-mistakes
+scaffolded: /tmp/fm-lab.Bs9Dtq/data/t-plain/brief.md (ship, mode=no-mistakes; replace {TASK} and {FIRSTMATE_SPEC})
+exit=0
+$ FM_HOME=$LAB bin/fm-brief.sh t-bad hostedci --mode no-mistakes --nm-skip test   # adversarial
+error: fm-brief.sh --nm-skip: invalid no-mistakes skip 'test'; use lint only, or an empty value for no skips; all other steps cannot be skipped at intake
+exit=1
+
+--- no-mistakes driving lines in data/t-lint/brief.md (nmskip=lint):
+65:     Start a new run with `no-mistakes axi run --intent` only when no active run owns your current branch.
+67:     A drive call whose wait elapsed, or whose waiting process was killed or timed out, has not by itself failed the run: reattach with `no-mistakes axi run --wait <duration>` using this brief's wait style and any required per-run skip flags.
+108:Delivery contract: mode=no-mistakes skip=lint
+112:Firstmate will then instruct you to run /no-mistakes to validate and ship a PR.
+115:Pass `--skip lint` on every `no-mistakes axi run` for this task, and skip nothing else.
+117:Follow the guidance no-mistakes itself provides for the mechanics: it loads when you invoke /no-mistakes, and `no-mistakes axi run --help` plus the `help` lines in each `axi` response are authoritative and version-matched to the installed binary.
+132:Run each bounded no-mistakes drive in the foreground of your own shell: use an explicit bounded `--wait` (for example `--wait 5m`) and `> <log> 2>&1` on both `axi run` and `axi respond`.
+138:Whenever a drive call returns without a gate or an outcome, follow rule 7's run-versus-reattach guidance and daemon-error checks to decide whether to reattach; when reattaching, use `no-mistakes axi run` with `--skip lint` and a bounded `--wait` and issue the same foreground call again with a log redirect, one at a time, until a gate or outcome comes back; once checks are green it returns `checks-passed` immediately, and if it refuses because no run is active, read the finished outcome from `no-mistakes axi status`.
+139:The only permitted detached form is `setsid -f nohup no-mistakes axi <run|respond> ... --wait <duration> > <log> 2>&1 < /dev/null`; keep any required per-run skip flags and use `--intent` only when starting a new run.
+148:- NEVER pass `--yes` (or `-y`) to `no-mistakes axi run` or `no-mistakes axi respond`. It is banned fleet-wide.
+151:After /no-mistakes reports CI green (the CI-ready return point - do not wait for it to keep monitoring in the background until merge): on a GitHub PR, read the PR back from the forge and confirm it is not a draft (`gh-axi pr view <number>` must print `draft: no`, where <number> is the PR number from your PR URL); if it is a draft, mark it ready with `gh-axi pr ready <number>`.
+153:On an Azure DevOps PR, run `fm-pr-report-compact <org-url> <pr-id> --nm-skip lint` once: Azure DevOps hard-truncates PR descriptions at 4000 characters and refuses edits after merge, so this is the only window to keep the full verification report readable.
+156:That CI-ready `done:` is accepted only when this copy's HEAD - your latest commit - is one the /no-mistakes run pushed, so commit nothing after the run; the check tests that commit, not merely that a branch moved.
+
+--- same lines in data/t-plain/brief.md (no skip):
+65:     Start a new run with `no-mistakes axi run --intent` only when no active run owns your current branch.
+67:     A drive call whose wait elapsed, or whose waiting process was killed or timed out, has not by itself failed the run: reattach with `no-mistakes axi run --wait <duration>` using this brief's wait style and any required per-run skip flags.
+112:Firstmate will then instruct you to run /no-mistakes to validate and ship a PR.
+116:Follow the guidance no-mistakes itself provides for the mechanics: it loads when you invoke /no-mistakes, and `no-mistakes axi run --help` plus the `help` lines in each `axi` response are authoritative and version-matched to the installed binary.
+131:Run each bounded no-mistakes drive in the foreground of your own shell: use an explicit bounded `--wait` (for example `--wait 5m`) and `> <log> 2>&1` on both `axi run` and `axi respond`.
+137:Whenever a drive call returns without a gate or an outcome, follow rule 7's run-versus-reattach guidance and daemon-error checks to decide whether to reattach; when reattaching, use `no-mistakes axi run` with only a bounded `--wait` and issue the same foreground call again with a log redirect, one at a time, until a gate or outcome comes back; once checks are green it returns `checks-passed` immediately, and if it refuses because no run is active, read the finished outcome from `no-mistakes axi status`.
+138:The only permitted detached form is `setsid -f nohup no-mistakes axi <run|respond> ... --wait <duration> > <log> 2>&1 < /dev/null`; keep any required per-run skip flags and use `--intent` only when starting a new run.
+147:- NEVER pass `--yes` (or `-y`) to `no-mistakes axi run` or `no-mistakes axi respond`. It is banned fleet-wide.
+150:After /no-mistakes reports CI green (the CI-ready return point - do not wait for it to keep monitoring in the background until merge): on a GitHub PR, read the PR back from the forge and confirm it is not a draft (`gh-axi pr view <number>` must print `draft: no`, where <number> is the PR number from your PR URL); if it is a draft, mark it ready with `gh-axi pr ready <number>`.
+155:That CI-ready `done:` is accepted only when this copy's HEAD - your latest commit - is one the /no-mistakes run pushed, so commit nothing after the run; the check tests that commit, not merely that a branch moved.
