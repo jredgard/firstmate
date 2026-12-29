@@ -117,6 +117,7 @@ import {
   recordedAuthorityPresent,
   quietPostureTailFor,
   awayPostureTailFor,
+  awayStandingDispatchEnabled,
   branchWakePrompt,
   deactivateEligibleRowsOwner,
   FM_BRANCH_DISPATCH_EVENT,
@@ -1549,7 +1550,7 @@ ${context.command}
     } catch {
       readback = "";
     }
-    return posture === "quiet" ? quietPostureTailFor(readback) : awayPostureTailFor(readback);
+    return posture === "quiet" ? quietPostureTailFor(readback) : awayPostureTailFor(readback, awayStandingDispatchEnabled(config));
   }
 
   function enqueueWake(message: string, acceptedGeneration: number, recoveryProbe = false, acceptedAwayOnly = false): Promise<void> {

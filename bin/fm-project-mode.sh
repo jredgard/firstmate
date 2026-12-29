@@ -272,7 +272,7 @@ if [ "$WANT_LEDGERS" -eq 1 ]; then
   exit 0
 fi
 while IFS=' ' read -r m y f skip_token p b; do
-  mode=$m; yolo=$y; rest_forge=$f; rest_pr=$p; nm_skip=${skip_token#nmskip=}; branch=$b
+  mode=$m; yolo=$y; rest_forge=$f; rest_pr=$p; nm_skip=${skip_token#nmskip=}; branch_prefix=$b
 done <<EOF
 $posture
 EOF
@@ -281,7 +281,7 @@ fm_nm_skip_valid "$nm_skip" "$REG entry for $NAME (correct nmskip=)" || exit 3
 pr=${rest_pr:-auto}
 case "$mode" in
   no-mistakes|direct-PR|local-only|no-mistakes-prod-only) ;;
-  *) echo "warn: unknown mode \"$mode\" for $NAME; defaulting to no-mistakes off" >&2; mode=no-mistakes; yolo=off; branch=fm/; nm_skip= ;;
+  *) echo "warn: unknown mode \"$mode\" for $NAME; defaulting to no-mistakes off" >&2; mode=no-mistakes; yolo=off; branch_prefix=fm/; nm_skip= ;;
 esac
 case "$yolo" in on|off) ;; *) yolo=off ;; esac
 if [ "$NM_SKIP_QUERY" -eq 1 ]; then
@@ -289,7 +289,7 @@ if [ "$NM_SKIP_QUERY" -eq 1 ]; then
   exit 0
 fi
 if [ "$BRANCH_PREFIX_QUERY" -eq 1 ]; then
-  echo "$branch"
+  echo "$branch_prefix"
   exit 0
 fi
 

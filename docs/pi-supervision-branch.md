@@ -607,6 +607,7 @@ The captain's away words are the whole mandate:
 - It holds with verdict captain on doubt.
 
 `bin/fm-branch-prompt.sh` "Postures" owns those execution rules.
+Only a home with `config/away-standing-dispatch` ([configuration](configuration.md#away-standing-order-dispatch-configaway-standing-dispatch)) gets the one standing-order scout dispatch that owner also names, which only an explicit refusal in the away words cancels; words that merely name other work do not, and a current explicit captain instruction outranks the order.
 It requires every action taken under the words to open its outcome summary with "per your away instructions:".
 Away words naming unsticking workers cover the routine operational remedies and evidence checks in that same owner; the branch applies them itself and closes answered blockers, while attended authority and nonroutine decision holds stay unchanged.
 
