@@ -1,0 +1,46 @@
+### spawn command (lab tmux shell, FM_HOME=lab, TREEHOUSE_ROOT=lab/treehouse, config/worktree-wait=45)
+bin/fm-spawn.sh mq1 <lab>/projects/Mosaiq.Factory --mode no-mistakes --yolo on --branch-prefix feature/ --nm-skip lint --harness claude
+fm-gate-refuse: gate agent lifecycle permitted only against lab home /tmp/fm-lab.jPIQSN
+spawned mq1 harness=claude kind=ship mode=no-mistakes yolo=on window=primary:fm-mq1 worktree=/tmp/fm-lab.jPIQSN/treehouse/.treehouse/Mosaiq.Factory-3783ab/1/Mosaiq.Factory
+SPAWN_RC=0
+
+### state/mq1.meta
+window=primary:fm-mq1
+endpoint_task_id=mq1
+worktree=/tmp/fm-lab.jPIQSN/treehouse/.treehouse/Mosaiq.Factory-3783ab/1/Mosaiq.Factory
+project=/tmp/fm-lab.jPIQSN/projects/Mosaiq.Factory
+harness=claude
+approval_mode=bypass
+kind=ship
+mode=no-mistakes
+yolo=on
+branch=feature/mq1
+nm_skip=lint
+tasktmp=/tmp/fm-mq1
+model=default
+effort=default
+busy_gen=g1798554687.42638.19556
+spawn_gen=s1798554687.34713.22498
+
+### worker status line
+blocked [at=1798554805]: lab smoke reached; branch=feature/mq1 pwd=/tmp/fm-lab.jPIQSN/treehouse/.treehouse/Mosaiq.Factory-3783ab/1/Mosaiq.Factory
+
+### worker pane (tail)
+▝▜██████▀  Fable 5.2 with high effort · API Usage Billing
+ ▝▝   ▝▝   /tmp/fm-lab.jPIQSN/treehouse/.treehouse/Mosaiq.Factory-3783ab/1/Mosaiq.Factory
+❯ : Firstmate operational input waiting: read '/tmp/fm-lab.jPIQSN/state/operational-inbox/1798554687-0214f0cf0c514067.msg' and handle its contents as Firstmate operational input.
+  Read 1 file, ran 1 shell command
+● Isolation confirmed: both paths resolve to the treehouse pool slot, not the primary checkout at /tmp/fm-lab.jPIQSN/projects/Mosaiq.Factory. The steering inbox is empty. Creating the branch.
+  Ran 2 shell commands
+● The lab smoke check reached its stopping point: the blocked line is in /tmp/fm-lab.jPIQSN/state/mq1.status, and I'm stopping here as the brief directs.
+  - Isolation: pwd -P and git rev-parse --show-toplevel both resolve to /tmp/fm-lab.jPIQSN/treehouse/.treehouse/Mosaiq.Factory-3783ab/1/Mosaiq.Factory, the treehouse pool slot rather than the primary
+    checkout.
+  - Branch: feature/mq1 created from the detached HEAD; the worktree is clean.
+  - Status line: blocked [at=1798554805]: lab smoke reached; branch=feature/mq1 pwd=/tmp/fm-lab.jPIQSN/treehouse/.treehouse/Mosaiq.Factory-3783ab/1/Mosaiq.Factory
+  - Not done, per the brief: setup step 2 (no-mistakes doctor), and any edit, commit, push or no-mistakes run.
+  The steering inbox was empty, so there was nothing to acknowledge.
+✻ Brewed for 20s · done 15:33
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+❯ 
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  ⏵⏵ bypass permissions on (shift+tab to cycle) · ← 1 agent

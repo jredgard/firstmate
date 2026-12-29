@@ -1,0 +1,68 @@
+input description: 4885 bytes (4875 chars), attestation marks lint skipped
+
+$ fm-pr-report-compact https://dev.azure.com/acme 54362   # no --nm-skip (unregistered skip)
+PR 54362: review comment could not be built: state database not found at /tmp/fm-s3.6GQ9HC/home/.no-mistakes/state.sqlite
+error: attested step lint is skipped, not passed; description not updated
+[exit 1] update written: no
+
+$ fm-pr-report-compact https://dev.azure.com/acme 54362 --nm-skip test   # invalid skip
+error: fm-pr-report-compact: invalid no-mistakes skip 'test'; use lint only, or an empty value for no skips; all other steps cannot be skipped at intake
+[exit 2]
+
+$ fm-pr-report-compact https://dev.azure.com/acme 54362 --nm-skip lint   # registered skip
+PR 54362: review comment could not be built: state database not found at /tmp/fm-s3.6GQ9HC/home/.no-mistakes/state.sqlite
+PR 54362: description normalized to 591 UTF-16 code units
+[exit 0]
+updated description chars: 591
+attestation preserved byte-for-byte: 1
+az calls:
+repos pr show --id 54362 --organization https://dev.azure.com/acme --query {description: description, repo: repository.name, project: repository.project.name, s
+repos pr policy list --id 54362 --organization https://dev.azure.com/acme -o json
+repos pr show --id 54362 --organization https://dev.azure.com/acme --query {description: description, repo: repository.name, project: repository.project.name, s
+repos pr policy list --id 54362 --organization https://dev.azure.com/acme -o json
+repos pr update --id 54362 --organization https://dev.azure.com/acme --description ## Intent
+
+Ship the change. AB#12345
+
+## What Changed
+
+- Updated Mosaiq factory wiring.
+
+## Risk Assessment
+
+Low: config only.
+
+## Pipeline
+
+<!-- no-mistakes-pipeline-attestation:v1 {"head_sha":"d4aeca250cf6e5927915d23a55a7b51c2aac2d34","steps":[{"step":"intent","status":"completed"},{"step":"review"
+
+- ✅ intent - passed
+- ✅ review - passed
+- ✅ test - passed
+- ⏭️ lint - skipped (registered)
+- ✅ pr - passed
+- ✅ ci - passed --query pullRequestId -o tsv
+
+--- updated description ---
+## Intent
+
+Ship the change. AB#12345
+
+## What Changed
+
+- Updated Mosaiq factory wiring.
+
+## Risk Assessment
+
+Low: config only.
+
+## Pipeline
+
+<!-- no-mistakes-pipeline-attestation:v1 {"head_sha":"d4aeca250cf6e5927915d23a55a7b51c2aac2d34","steps":[{"step":"intent","status":"completed"},{"step":"review","status":"completed"},{"step":"test","status":"completed"},{"step":"lint","status":"skipped"},{"step":"pr","status":"running"},{"step":"ci","status":"pending"}]} -->
+
+- ✅ intent - passed
+- ✅ review - passed
+- ✅ test - passed
+- ⏭️ lint - skipped (registered)
+- ✅ pr - passed
+- ✅ ci - passed

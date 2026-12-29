@@ -1,0 +1,9 @@
+config/worktree-wait = abc
+$ bin/fm-spawn.sh mq1 <lab>/projects/Mosaiq.Factory --mode no-mistakes --yolo on --branch-prefix feature/ --nm-skip lint --harness claude
+fm-gate-refuse: gate agent lifecycle permitted only against lab home /tmp/fm-lab.jPIQSN
+error: config/worktree-wait must be a positive integer of seconds (at most 9 digits), got 'abc'
+SPAWN_RC=1
+--- after refusal:
+tmux windows: primary:bash 
+state files: 
+treehouse pool: 

@@ -1,0 +1,44 @@
+$ bin/fm-project-mode.sh Mosaiq.Factory
+no-mistakes on
+[exit 0]
+
+$ bin/fm-project-mode.sh --nm-skip Mosaiq.Factory
+lint
+[exit 0]
+
+$ bin/fm-project-mode.sh --branch-prefix Mosaiq.Factory
+feature/
+[exit 0]
+
+$ bin/fm-project-mode.sh --forge Mosaiq.Factory
+none
+[exit 0]
+
+$ bin/fm-project-mode.sh --branch-prefix Docs.Only
+
+[exit 0]
+
+$ bin/fm-project-mode.sh --branch-prefix Plain
+fm/
+[exit 0]
+
+$ bin/fm-project-mode.sh --nm-skip Plain
+
+[exit 0]
+
+$ bin/fm-project-mode.sh --nm-skip Bad.Skip
+error: /tmp/fm-lab.jPIQSN/data/projects.md entry for Bad.Skip (correct nmskip=): invalid no-mistakes skip 'test'; use lint only, or an empty value for no skips; all other steps cannot be skipped at intake
+[exit 3]
+
+$ bin/fm-project-mode.sh Bad.Skip
+error: /tmp/fm-lab.jPIQSN/data/projects.md entry for Bad.Skip (correct nmskip=): invalid no-mistakes skip 'test'; use lint only, or an empty value for no skips; all other steps cannot be skipped at intake
+[exit 3]
+
+$ bin/fm-project-mode.sh
+bin/fm-project-mode.sh: line 166: 1: usage: fm-project-mode.sh [--raw|--branch-prefix|--forge|--pr|--nm-skip|--ledgers] <project-name>
+[exit 1]
+
+$ bin/fm-project-mode.sh --nm-skip
+bin/fm-project-mode.sh: line 166: 1: usage: fm-project-mode.sh [--raw|--branch-prefix|--forge|--pr|--nm-skip|--ledgers] <project-name>
+[exit 1]
+
