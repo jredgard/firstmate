@@ -162,7 +162,8 @@ case "${1:-}" in
   --ledgers) WANT_LEDGERS=1; shift ;;
   --pr) WANT_PR=1; shift ;;
 esac
-NAME=${1:?usage: fm-project-mode.sh [--raw|--branch-prefix|--forge|--pr|--nm-skip|--ledgers] <project-name>}
+usage='usage: fm-project-mode.sh [--raw|--branch-prefix|--forge|--pr|--nm-skip|--ledgers] <project-name>'
+NAME=${1:?$usage}
 
 if [ ! -f "$REG" ]; then
   echo "warn: no registry at $REG; defaulting $NAME to no-mistakes off" >&2
